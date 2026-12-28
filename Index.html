@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>RentTrust Rwanda</title>
+    <style>
+        :root {
+            font-family: system-ui, Arial, sans-serif;
+            color: #14243b;
+            background: #f2f6fb
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0
+        }
+
+        header {
+            background: #123c70;
+            color: white;
+            padding: 24px max(18px, calc((100% - 1080px)/2))
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem
+        }
+
+        header p {
+            margin: 7px 0
+        }
+
+        main {
+            max-width: 1080px;
+            margin: auto;
+            padding: 20px
+        }
+
+        section {
+            background: white;
+            border: 1px solid #dce5f0;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 14px 0;
+            box-shadow: 0 2px 10px #10243a0a
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.18rem
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            margin: 12px 0 5px
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #9baec5;
+            border-radius: 7px;
+            font: inherit
+        }
+
+        button {
+            background: #1263b5;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 16px;
+            margin-top: 12px;
+            font: inherit;
+            font-weight: 650;
+            cursor: pointer
+        }
+
+        button:hover {
+            background: #084b90
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: wait
+        }
+
+        .secondary {
+            background: #e6f0fb;
+            color: #12416d
+        }
+
+        .secondary:hover {
+            background: #cbdff4
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 8px;
+            background: #edf4fc;
+            overflow-wrap: anywhere
+        }
+
+        .ok {
+            background: #e4f8eb;
+            color: #145c30
+        }
+
+        .bad {
+            background: #fff0ef;
+            color: #8e2323
+        }
+
+        .mono {
+            font-family: ui-monospace, monospace;
+            overflow-wrap: anywhere
+        }
+
+        .small {
+            font-size: .88rem;
+            color: #52627b
+        }
+
+        .result {
+            margin-top: 10px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+
+        a {
+            color: #1263b5
+        }
+
+        footer {
+            padding: 10px 20px 30px;
+            text-align: center;
+            color: #586a7d
+        }
+
+        @media(max-width:690px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            header {
+                padding: 22px 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🏠 RentTrust Rwanda</h1>
+        <p>Rental agreements and payment acknowledgements on Ethereum Sepolia</p>
+    </header>
+    <main>
+        <section>
+            <h2>1. Connect your wallet and contract</h2>
+            <p class="small">Use MetaMask on Sepolia. Paste the <strong>full deployed contract address</strong> from
+                Remix, not your wallet address. The contract is not preconfigured.</p><label
+                for="address">RentTrustRwanda contract address</label><input id="address"
+                placeholder="0x... (42 characters)" spellcheck="false"><button id="connect" type="button">Connect
+                MetaMask</button> <button class="secondary" id="switch" type="button">Switch to Sepolia</button>
+            <p class="status" id="connection" aria-live="polite">Not connected</p>
+            <p class="small">Monthly rent and payment amounts are recorded as RWF integers. No RWF or Mobile Money is
+                transferred by this website.</p>
+        </section>
+        <div class="grid">
+            <section>
+                <h2>2. Create rental agreement</h2>
+                <p class="small">Connect as landlord. The contract records the sending wallet as landlord.</p><label
+                    for="ukodesha">Ukodesha wallet address</label><input id="ukodesha" placeholder="0x..."
+                    spellcheck="false"><label for="rent">Monthly rent (RWF)</label><input id="rent" type="number"
+                    min="1" step="1" value="100000"><button id="create" type="button">Create agreement</button>
+            </section>
+            <section>
+                <h2>3. Record rent payment</h2>
+                <p class="small">Only the registered landlord can record a payment. This is an acknowledgement, not a
+                    money transfer.</p><label for="agreementPay">Agreement ID</label><input id="agreementPay"
+                    type="number" min="1" step="1" value="1"><label for="amount">Amount (RWF)</label><input id="amount"
+                    type="number" min="1" step="1" value="100000"><button id="record" type="button">Record
+                    payment</button>
+            </section>
+            <section>
+                <h2>4. Confirm payment</h2>
+                <p class="small">Switch MetaMask to the ukodesha wallet. That wallet needs Sepolia test ETH for gas.</p>
+                <label for="paymentConfirm">Payment ID</label><input id="paymentConfirm" type="number" min="1" step="1"
+                    value="1"><button id="confirm" type="button">Confirm payment</button>
+            </section>
+            <section>
+                <h2>5. View on-chain records</h2><button class="secondary" id="counts" type="button">Show
+                    agreement/payment counts</button><label for="agreementView">Agreement ID</label><input
+                    id="agreementView" type="number" min="1" step="1" value="1"><button class="secondary"
+                    id="viewAgreement" type="button">View agreement</button><label for="paymentView">Payment
+                    ID</label><input id="paymentView" type="number" min="1" step="1" value="1"><button class="secondary"
+                    id="viewPayment" type="button">View payment</button>
+                <div class="status result mono" id="result" aria-live="polite">Results will appear here.</div>
+            </section>
+        </div>
+        <section>
+            <h2>Transaction status</h2>
+            <div id="txstatus" class="status" aria-live="polite">No transaction submitted yet.</div>
+        </section>
+    </main>
+    <footer>RentTrust Rwanda • Sepolia testnet prototype • Do not enter private keys or recovery phrases</footer>
+    <script type="module">
+        import { ethers } from 'https://cdn.jsdelivr.net/npm/ethers@6.13.5/+esm';
+        const ABI = ['function agreementCount() view returns (uint256)', 'function paymentCount() view returns (uint256)', 'function createAgreement(address _ukodesha,uint256 _monthlyRent)', 'function recordPayment(uint256 _agreementId,uint256 _amount)', 'function confirmPayment(uint256 _paymentId)', 'function getAgreement(uint256 _agreementId) view returns (address landlord,address ukodesha,uint256 monthlyRent,bool active)', 'function getPayment(uint256 _paymentId) view returns (uint256 agreementId,uint256 amount,uint256 timestamp,bool confirmed)'];
+        const $ = id => document.getElementById(id); let provider, account; const chain = '0xaa36a7'; const addr = () => { let a = $('address').value.trim(); if (!ethers.isAddress(a)) throw Error('Paste the complete 42-character deployed contract address from Remix.'); return a }; function positive(id) { const s = $(id).value.trim(); if (!/^[1-9]\d*$/.test(s)) throw Error('Enter a positive whole number in ' + id); return BigInt(s) } function msg(id, text, good) { $(id).textContent = text; $(id).className = 'status' + (good === true ? ' ok' : good === false ? ' bad' : '') + (id === 'result' ? ' result mono' : '') }; function error(e) { return e?.shortMessage || e?.reason || e?.message || String(e) } async function checkChain() { if (!window.ethereum) throw Error('MetaMask extension not detected. Open this page in your MetaMask-enabled browser.'); const c = await window.ethereum.request({ method: 'eth_chainId' }); if (c.toLowerCase() !== chain) throw Error('Wrong network. Click Switch to Sepolia before continuing.') } async function connect() { if (!window.ethereum) throw Error('MetaMask not detected.'); let accounts = await window.ethereum.request({ method: 'eth_requestAccounts' }); account = accounts[0]; provider = new ethers.BrowserProvider(window.ethereum); await checkChain(); msg('connection', 'Connected: ' + account + ' • Ethereum Sepolia', true) } async function ready(write = false) { await checkChain(); addr(); if (!provider) provider = new ethers.BrowserProvider(window.ethereum); if (write) { const accounts = await window.ethereum.request({ method: 'eth_accounts' }); if (!accounts.length) throw Error('Connect MetaMask first.'); account = accounts[0]; return new ethers.Contract(addr(), ABI, await provider.getSigner()) } return new ethers.Contract(addr(), ABI, provider) } async function run(button, fn) { button.disabled = true; try { await fn() } catch (e) { msg(button.id === 'counts' || button.id.startsWith('view') ? 'result' : 'txstatus', error(e), false) } finally { button.disabled = false } } async function send(method, args) { const c = await ready(true); msg('txstatus', 'Check MetaMask and approve the Sepolia transaction.'); const tx = await c[method](...args); msg('txstatus', 'Submitted: ' + tx.hash + ' • ' + 'https://sepolia.etherscan.io/tx/' + tx.hash); const receipt = await tx.wait(); msg('txstatus', 'Confirmed in block ' + receipt.blockNumber + ' • Transaction: ' + tx.hash, true) } $('connect').onclick = () => run($('connect'), connect); $('switch').onclick = () => run($('switch'), async () => { if (!window.ethereum) throw Error('MetaMask not found'); await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: chain }] }); msg('connection', 'Sepolia selected. Click Connect MetaMask.', true) }); $('create').onclick = () => run($('create'), async () => { if (!ethers.isAddress($('ukodesha').value.trim())) throw Error('Enter a valid ukodesha wallet address'); await send('createAgreement', [$('ukodesha').value.trim(), positive('rent')]) }); $('record').onclick = () => run($('record'), () => send('recordPayment', [positive('agreementPay'), positive('amount')])); $('confirm').onclick = () => run($('confirm'), () => send('confirmPayment', [positive('paymentConfirm')])); $('counts').onclick = () => run($('counts'), async () => { const c = await ready(); const [a, p] = await Promise.all([c.agreementCount(), c.paymentCount()]); msg('result', 'Agreements: ' + a + '\nPayments: ' + p, true) }); $('viewAgreement').onclick = () => run($('viewAgreement'), async () => { const c = await ready(); const a = await c.getAgreement(positive('agreementView')); msg('result', 'Landlord: ' + a.landlord + '\nUkodesha: ' + a.ukodesha + '\nMonthly rent: ' + a.monthlyRent + ' RWF\nActive: ' + a.active, true) }); $('viewPayment').onclick = () => run($('viewPayment'), async () => { const c = await ready(); const p = await c.getPayment(positive('paymentView')); msg('result', 'Agreement ID: ' + p.agreementId + '\nAmount: ' + p.amount + ' RWF\nTimestamp: ' + new Date(Number(p.timestamp) * 1000).toLocaleString() + '\nConfirmed: ' + p.confirmed, true) }); if (window.ethereum) { window.ethereum.on('accountsChanged', a => { account = a[0]; msg('connection', account ? 'Wallet changed to ' + account + '. Reconnect to verify Sepolia.' : 'Wallet disconnected.') }); window.ethereum.on('chainChanged', () => msg('connection', 'Network changed. Connect again to verify Sepolia.')) }
+    </script>
+</body>
+
+</html>
